@@ -1,0 +1,159 @@
+Create a comprehensive web application for flood outbreak prediction with the following specifications:
+
+Application Title
+AI FLOOD OUTBREAK PREDICTION
+
+Core Functionality
+Build a responsive dashboard that connects to the existing flood prediction API
+
+Implement a form to input weather and environmental parameters
+
+Display prediction results with visual indicators
+
+Include multiple data visualizations
+
+API Integration
+Endpoint: POST https://flood-ai-backend-3.onrender.com/predict
+Headers:
+
+accept: application/json
+
+Content-Type: application/json
+
+Request Body Structure:
+
+json
+{
+  "Average_temp": 20,
+  "humidity": 30,
+  "precip": 0,
+  "windspeed": 10,
+  "sealevelpressure": 0,
+  "cloudcover": 0,
+  "solarradiation": 0,
+  "severerisk": 0,
+  "flood_lag_1": 0,
+  "flood_lag_2": 0,
+  "flood_lag_3": 0,
+  "flood_lag_4": 0,
+  "flood_lag_5": 0,
+  "SMI_linear_norm": 0,
+  "month": 0
+}
+Expected Response Format:
+
+json
+{
+  "flood_probability_percent": 43.16,
+  "flood_risk_score_percent": 24.19,
+  "severity_class": "low",
+  "model_votes": [
+    "CatBoost prob: 0.00 yes/no no",
+    "XGBoost risk_score: 0.24",
+    "LSTM: yes (class=2, conf=0.86)",
+    "Autoencoder MSE: 1141.32288"
+  ],
+  "final_flood": true
+}
+Required Dashboard Components
+1. Input Form Section
+Create a clean, organized form with all 15 input fields
+
+Group related parameters (weather metrics, flood lags, etc.)
+
+Include validation for numeric inputs
+
+Add a prominent "Predict Flood Risk" button
+
+2. Results Display Section
+Flood Probability Card: Large percentage display with color coding (green/yellow/red based on risk)
+
+Risk Score Card: Numerical display with progress bar visualization
+
+Severity Class Card: Text label with appropriate color coding (low/medium/high)
+
+Final Prediction Card: Clear "FLOOD" or "NO FLOOD" indicator
+
+3. Visualization Charts
+Chart 1: Model Performance Comparison
+
+Bar chart comparing the four AI models
+
+Extract confidence scores from model_votes array
+
+Show each model's prediction contribution
+
+Color code based on agreement with final prediction
+
+Chart 2: Parameter Impact Analysis
+
+Radar chart showing relative importance of input parameters
+
+Visualize which factors most influenced the prediction
+
+Highlight top 3 most impactful parameters
+
+Chart 3: Risk & Severity Gauge
+
+Combined gauge/donut chart showing:
+
+Flood probability percentage
+
+Risk score level
+
+Severity classification
+
+Use color gradients from green (safe) to red (danger)
+
+4. Model Votes Breakdown
+Create a detailed table/card section showing each model's output
+
+Parse and display the model_votes array in a readable format
+
+Include confidence scores and individual predictions
+
+Design Requirements
+Color Scheme: Professional blues and greens with appropriate warning colors
+
+Layout: Responsive grid system that works on desktop and mobile
+
+Typography: Clear, readable fonts with proper hierarchy
+
+Icons: Use weather and flood-related icons for visual context
+
+Loading States: Show loading spinner during API calls
+
+Error Handling: Display user-friendly error messages
+
+Interactive Features
+Real-time form validation
+
+Loading animations during prediction
+
+Hover effects on cards and charts
+
+Ability to save/load parameter sets
+
+Historical prediction tracking (if possible)
+
+Technical Specifications
+Use Chart.js for all visualizations
+
+Implement responsive design with CSS Grid/Flexbox
+
+Include proper error handling for API failures
+
+Add local storage for recent predictions
+
+Ensure cross-browser compatibility
+
+Styling Guidelines
+Modern, clean interface with ample white space
+
+Card-based layout with subtle shadows and borders
+
+Color-coded risk indicators (green = safe, yellow = moderate, red = high risk)
+
+Consistent spacing and alignment throughout
+
+Mobile-first responsive design
